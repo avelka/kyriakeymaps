@@ -32,8 +32,9 @@
 #define PERMISSIVE_HOLD
 #define FLOW_TAP_TERM 150
 
-// Enable rapid switch from tap to hold, disables double tap hold auto-repeat.
+// Rapid switch from tap to hold, except on Backspace: see get_quick_tap_term.
 #define QUICK_TAP_TERM 0
+#define QUICK_TAP_TERM_PER_KEY
 
 #define SPLIT_LAYER_STATE_ENABLE
 #define SPLIT_LED_STATE_ENABLE

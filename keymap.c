@@ -50,11 +50,11 @@ enum layers {
 #define ADJUST   MO(_ADJUST)
 #define GAMING_A   MO(_GAMING_A)
 
-#define NAV_ENT  LT(_NAV, KC_ENT)
+#define NAV_CTL  LT(_NAV, KC_NO) // tap: one-shot Ctrl, see process_record_user
 #define COD_SPC  LT(_CODE, KC_SPC)
 #define NBL_SPC  LT(_NUML, KC_SPC)
-#define NBR_SPC  LT(_NUMR, KC_SPC)
-#define FUN_SPC  LT(_FUNCTION, KC_SPC)
+#define NBR_BSP  LT(_NUMR, KC_BSPC)
+#define FUN_ENT  LT(_FUNCTION, KC_ENT)
 
 #define CTL_ESC  MT(MOD_LCTL, KC_ESC)
 #define CTL_QUOT MT(MOD_RCTL, KC_QUOTE)
@@ -86,35 +86,36 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * Base Layer: Colemak DH
  *
  * ,-------------------------------------------.                              ,-------------------------------------------.
- * |  Tab   |   Q  |   W  |   F  |   P  |   B  |                              |   J  |   L  |   U  |   Y  | ;  : |  Bksp  |
+ * |  Esc   |   Q  |   W  |   F  |   P  |   B  |                              |   J  |   L  |   U  |   Y  | ;  : |  Bksp  |
  * |--------+------+------+------+------+------|                              |------+------+------+------+------+--------|
- * |Ctrl/Esc|   A  |   R  |   S  |   T  |   G  |                              |   M  |   N  |   E  |   I  |   O  |Ctrl/' "|
+ * |  Tab   |   A  |   R  |   S  |   T  |   G  |                              |   M  |   N  |   E  |   I  |   O  |  ' "   |
  * |--------+------+------+------+------+------+-------------.  ,-------------+------+------+------+------+------+--------|
- * | LShift |   Z  |   X  |   C  |   D  |   V  | [ {  |CapsLk|  |F-keys|  ] } |   K  |   H  | ,  < | . >  | /  ? | RShift |
+ * | Enter  |   Z  |   X  |   C  |   D  |   V  | [ {  | Swap |  | Swap |  ] } |   K  |   H  | ,  < | . >  | /  ? | Enter  |
  * `----------------------+------+------+------+------+------|  |------+------+------+------+------+----------------------'
- *                        |Adjust| LGUI | LAlt/| Space| Nav  |  | Sym  | Space| AltGr| RGUI | Menu |
- *                        |      |      | Enter|      |      |  |      |      |      |      |      |
+ *                        |Adjust| Ctrl | Space| Bksp | Shift|  | GUI  | Enter| Space| Alt  | GUI  |
+ *   hold:                |      | Nav  | Code | Num R|      |  |      | Func | Num L|      |      |
  *                        `----------------------------------'  `----------------------------------'
+ * Ctrl, Shift, Alt and GUI on the thumbs are one-shot mods. Home row mods are not shown.
  */
 
     [_COLEMAK_DH] = LAYOUT(
      KC_ESC  , KC_Q   , KC_W   , KC_F   , KC_P   , KC_B   ,                                     KC_J   , KC_L   , KC_U   , KC_Y   , KC_SCLN, KC_BSPC,
      KC_TAB  , CTR_A  , ALT_R  , SFT_S  , GIU_T  , KC_G   ,                                     KC_M   , GUI_N  , SFT_E  , ALT_I  , CTR_O  , KC_QUOT,
-     NAV_ENT , KC_Z   , KC_X   , KC_C   , KC_D   , KC_V   , KC_LBRC, SH_TOGG , SH_TOGG , KC_RBRC, KC_K   , KC_H   , KC_COMM, KC_DOT , KC_SLSH,  KC_ENT,
-                                ADJUST , OSM_CTL, COD_SPC, NBR_SPC , OSM_SFT, OSM_GUI , FUN_SPC, NBL_SPC, OSM_ALT, OSM_GUI
+     KC_ENT  , KC_Z   , KC_X   , KC_C   , KC_D   , KC_V   , KC_LBRC, SH_TOGG , SH_TOGG , KC_RBRC, KC_K   , KC_H   , KC_COMM, KC_DOT , KC_SLSH,  KC_ENT,
+                                ADJUST , NAV_CTL, COD_SPC, NBR_BSP , OSM_SFT, OSM_GUI , FUN_ENT, NBL_SPC, OSM_ALT, OSM_GUI
     ),
 
 	  [_COLEMAK_DH_OSX] = LAYOUT(
      KC_ESC  , KC_Q   , KC_W   , KC_F   , KC_P   , KC_B   ,                                     KC_J   , KC_L   , KC_U   , KC_Y   , KC_SCLN, KC_BSPC,
      KC_TAB  , GUI_A  , ALT_R  , SFT_S  , CTR_T  , KC_G   ,                                     KC_M   , CTR_N  , SFT_E  , ALT_I  , GUI_O  , KC_QUOT,
-     NAV_ENT , KC_Z   , KC_X   , KC_C   , KC_D   , KC_V   , KC_LBRC, SH_TOGG , SH_TOGG , KC_RBRC, KC_K   , KC_H   , KC_COMM, KC_DOT , KC_SLSH,  KC_ENT ,
-                                 ADJUST , OSM_CTL, COD_SPC, NBR_SPC , OSM_SFT, OSM_GUI , FUN_SPC, NBL_SPC, OSM_ALT, OSM_GUI
+     KC_ENT  , KC_Z   , KC_X   , KC_C   , KC_D   , KC_V   , KC_LBRC, SH_TOGG , SH_TOGG , KC_RBRC, KC_K   , KC_H   , KC_COMM, KC_DOT , KC_SLSH,  KC_ENT ,
+                                 ADJUST , NAV_CTL, COD_SPC, NBR_BSP , OSM_SFT, OSM_GUI , FUN_ENT, NBL_SPC, OSM_ALT, OSM_GUI
     ),
 
     [_NAV] = LAYOUT(
       _______, _______, _______, _______, _______, _______,                                     KC_PGUP , KC_HOME, KC_UP,   KC_END,  KC_VOLU, KC_BSPC,
       _______, KC_LGUI, KC_LALT, OSM_SFT, KC_LCTL, _______,                                     KC_PGDN , KC_LEFT, KC_DOWN, KC_RGHT, KC_VOLD, KC_DEL ,
-      XXXXXXX, _______, _______, _______, _______, _______, _______, KC_SCRL, _______, KC_PSCR, KC_PAUSE, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_ENT,
+      _______, _______, _______, _______, _______, _______, _______, KC_SCRL, _______, KC_PSCR, KC_PAUSE, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_ENT,
                                  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
     ),
 
@@ -172,13 +173,29 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 // Chordal hold: L/R keys only act as hold with the opposite hand.
-// '*' (thumbs, and the NAV/Enter key with its column) works with both hands.
+// '*' (thumbs and outer columns) works with both hands.
 const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
     '*', 'L', 'L', 'L', 'L', 'L',                          'R', 'R', 'R', 'R', 'R', '*',
     '*', 'L', 'L', 'L', 'L', 'L',                          'R', 'R', 'R', 'R', 'R', '*',
     '*', 'L', 'L', 'L', 'L', 'L', 'L', 'L',      'R', 'R', 'R', 'R', 'R', 'R', 'R', '*',
                    '*', '*', '*', '*', '*',      '*', '*', '*', '*', '*'
 );
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    // Layer-tap can't tap a one-shot mod by itself.
+    if (keycode == NAV_CTL && record->tap.count) {
+        if (record->event.pressed) {
+            add_oneshot_mods(MOD_BIT(KC_RCTL));
+        }
+        return false;
+    }
+    return true;
+}
+
+// Tap then hold repeats Backspace; every other key goes straight to its hold.
+uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
+    return keycode == NBR_BSP ? 150 : 0;
+}
 
 // Flow tap: in fast typing, home row mods are plain letters.
 // Shift and the layer-tap thumbs are exempt, they are often used mid-word.
